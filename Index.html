@@ -1,0 +1,110 @@
+
+const products = [
+  {
+    name: "Desi Chillam",
+    description: "Traditional collection"
+  },
+  {
+    name: "Hookah Accessories",
+    description: "Explore our collection"
+  },
+  {
+    name: "Other Products",
+    description: "Available products"
+  }
+];
+
+document.body.innerHTML = `
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #17120d;
+  color: white;
+  text-align: center;
+}
+header {
+  background: #302014;
+  padding: 25px;
+  color: #e9ad60;
+}
+.hero {
+  padding: 90px 15px;
+  background: linear-gradient(#0009,#0009);
+}
+h1,h2 { color: #e9ad60; }
+button {
+  background: #bd803e;
+  color: white;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 25px;
+}
+.card {
+  background: #302014;
+  padding: 25px;
+  border-radius: 10px;
+  width: 220px;
+}
+.contact {
+  background: #302014;
+  padding: 35px;
+  line-height: 2;
+}
+</style>
+
+<header>
+  <h2>🔥 RAMPHAL CHILAM BHANDAR</h2>
+  <p>DESI HOOKAH CHILLAM</p>
+</header>
+
+<div class="hero">
+  <h1>Welcome to Ramphal Chilam Bhandar</h1>
+  <p>Traditional Collection</p>
+  <button onclick="showProducts()">
+    Explore Collection
+  </button>
+</div>
+
+<section id="products">
+  <h2>Our Collection</h2>
+  <div class="products" id="productList"></div>
+</section>
+
+<div class="contact">
+  <h2>Contact Us</h2>
+  <p>Malvi Road, Julana, Jind, Haryana</p>
+  <p>Phone: 7027256679</p>
+  <button onclick="location.href='tel:7027256679'">
+    Call Now
+  </button>
+</div>
+
+<footer style="padding:20px">
+  © 2026 Ramphal Chilam Bhandar
+</footer>
+`;
+
+function showProducts() {
+  document.getElementById("products")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+const list = document.getElementById("productList");
+
+products.forEach(product => {
+  list.innerHTML += `
+    <div class="card">
+      <h3>${product.name}</h3>
+      <p>${product.description}</p>
+    </div>
+  `;
+});
